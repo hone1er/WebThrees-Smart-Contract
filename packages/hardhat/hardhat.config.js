@@ -26,7 +26,7 @@ const { isAddress, getAddress, formatUnits, parseUnits } = utils;
 //
 // Select the network you want to deploy to here:
 //
-const defaultNetwork = "ropsten";
+const defaultNetwork = "sepolia";
 
 const mainnetGwei = 21;
 
@@ -85,6 +85,14 @@ module.exports = {
     //   url: `https://mainnet.infura.io/v3/${process.env.MAINNET_INFURA_KEY}`,
     //   accounts: [`${process.env.MAINNET_DEPLOYER_PRIV_KEY}`],
     // },
+    sepolia: {
+      url:
+        process.env.SEPOLIA_RPC_URL ||
+        "https://ethereum-sepolia-rpc.publicnode.com",
+      accounts: process.env.DEPLOYER_PRIVATE_KEY
+        ? [process.env.DEPLOYER_PRIVATE_KEY]
+        : { mnemonic: mnemonic() },
+    },
     ropsten: {
       url: `https://ropsten.infura.io/v3/${process.env.ROPSTEN_INFURA_KEY}`,
       accounts: [`${process.env.ROPSTEN_DEPLOYER_PRIV_KEY}`],
@@ -285,21 +293,13 @@ module.exports = {
   solidity: {
     compilers: [
       {
-        version: "0.8.4",
+        version: "0.8.24",
         settings: {
           optimizer: {
             enabled: true,
             runs: 200,
           },
-        },
-      },
-      {
-        version: "0.6.7",
-        settings: {
-          optimizer: {
-            enabled: true,
-            runs: 200,
-          },
+          evmVersion: "paris",
         },
       },
     ],
@@ -313,7 +313,7 @@ module.exports = {
     },
   },
   etherscan: {
-    apiKey: "DNXJA8RX2Q3VZ4URQIWP7Z68CJXQZSC6AW",
+    apiKey: process.env.ETHERSCAN_API_KEY || "",
   },
 };
 
